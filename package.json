@@ -1,0 +1,21 @@
+{
+  "name": "sprintlens",
+  "private": true,
+  "version": "1.0.0",
+  "description": "SprintLens \u2014 An Explainable AI System for Sprint Risk Prediction and Dynamic Task Prioritization in Agile Development",
+  "scripts": {
+    "predev": "node scripts/preflight.js",
+    "dev": "concurrently -n \"ai   ,api  ,web  \" -c \"magenta,cyan,green\" \"npm:dev:ai\" \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:ai": "cd ai-service && python -m uvicorn main:app --reload --port 8000",
+    "dev:api": "npm run dev --prefix backend",
+    "dev:web": "npm run dev --prefix frontend",
+    "install:all": "npm install && npm install --prefix backend && npm install --prefix frontend && pip install -r ai-service/requirements.txt",
+    "seed:passwords": "npm run seed:passwords --prefix backend",
+    "build": "npm run build --prefix frontend",
+    "health": "node scripts/health.js",
+    "stop": "node scripts/stop.js"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

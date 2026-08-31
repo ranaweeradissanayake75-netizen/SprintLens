@@ -1,0 +1,19 @@
+{
+  "features": [
+    "planday",
+    "no_issue_starttime",
+    "vel_starttime",
+    "no_issue_added",
+    "vel_added",
+    "no_issue_removed",
+    "vel_removed",
+    "no_issuetodo",
+    "vel_todo",
+    "no_issueinprogress",
+    "vel_inprogress",
+    "no_issuedone",
+    "vel_done",
+    "no_admin",
+    "no_teammember"
+  ]
+}

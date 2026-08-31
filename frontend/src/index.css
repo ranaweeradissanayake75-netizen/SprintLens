@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-ink-100 text-ink-800;
+  }
+}
+
+@layer components {
+  /* Shared surfaces so every screen looks like the same system. */
+  .card {
+    @apply rounded-lg border border-ink-200 bg-white shadow-card;
+  }
+  .card-header {
+    @apply border-b border-ink-200 px-5 py-3.5;
+  }
+  .card-title {
+    @apply text-sm font-semibold tracking-tight text-ink-900;
+  }
+  .card-body {
+    @apply p-5;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-3.5 py-2 text-sm font-medium
+           transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-ink-800 text-white hover:bg-ink-900;
+  }
+  .btn-secondary {
+    @apply btn border border-ink-300 bg-white text-ink-700 hover:bg-ink-50;
+  }
+
+  .input {
+    @apply w-full rounded-md border border-ink-300 bg-white px-3 py-2 text-sm text-ink-900
+           placeholder:text-ink-400 focus:border-ink-600 focus:outline-none focus:ring-1 focus:ring-ink-600;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-ink-700;
+  }
+
+  /* Tables share one look across Sprint Tasks, Prioritization and Tasks. */
+  .table {
+    @apply w-full text-left text-sm;
+  }
+  .table thead th {
+    @apply border-b border-ink-200 px-5 py-3 text-xs font-semibold uppercase tracking-wide text-ink-500;
+  }
+  .table tbody td {
+    @apply border-b border-ink-100 px-5 py-3 text-ink-700;
+  }
+  .table tbody tr:last-child td {
+    @apply border-b-0;
+  }
+
+  .badge {
+    @apply inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium;
+  }
+}
